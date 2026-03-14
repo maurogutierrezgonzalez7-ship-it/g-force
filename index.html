@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF GARAGE | Legendary Rides</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --nitro-magenta: #ff0055;
+            --electric-cyan: #00f2fe;
+            --supra-orange: #ff9f43;
+            --skyline-blue: #0066ff;
+            --bg-dark: #050505;
+            --card-bg: #121212;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-dark);
+            /* Fondo con textura de asfalto */
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)),
+                url('https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?q=80&w=1500');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #eee;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- ENCABEZADO CON EL CASCO --- */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: radial-gradient(circle, rgba(40,40,40,0.3) 0%, rgba(0,0,0,0.8) 100%);
+            border-bottom: 3px solid var(--nitro-magenta);
+        }
+
+        .logo-box {
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Imagen del casco (usando la generada anteriormente) */
+        .logo-box img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(0, 242, 254, 0.5));
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.3)); }
+            to { filter: drop-shadow(0 0 25px rgba(255, 0, 85, 0.6)); }
+        }
+
+        .tagline {
+            font-family: 'Racing Sans One', cursive;
+            font-size: 1.4rem;
+            color: var(--electric-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        /* --- CONTENEDOR DE AUTOS --- */
+        .garage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 50px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- TARJETAS DE AUTOS --- */
+        .car-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid #222;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .car-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--electric-cyan);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.1) rotate(1deg);
+        }
+
+        .car-info {
+            padding: 25px;
+        }
+
+        .car-info h2 {
+            font-family: 'Racing Sans One', cursive;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--supra-orange);
+            text-transform: uppercase;
+        }
+
+        .pilot-name {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--nitro-magenta), transparent);
+            padding: 3px 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .description {
+            color: #bbb;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .specs-row {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        .spec-item {
+            text-align: center;
+        }
+
+        .spec-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--electric-cyan);
+        }
+
+        .spec-value {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 40px;
+            border-top: 2px solid var(--nitro-magenta);
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        footer b { color: var(--nitro-magenta); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <img src="https://files.oaiusercontent.com/file-m0H4n460rW1rX1J3q1zD4C?se=2024-05-23T15%3A03%3A18Z&sp=r&sv=2021-08-06&sr=b&rscc=max-age%3D604800%2C%20immutable&rscd=attachment%3B%20filename%3Dlogo_casco.png&sig=O2Y1PqfJ1tN7K4q9m3S%2B8zW1hZ7C5E0g2uW6Y3k8m9o%3D" alt="Fast and Furious Logo Casco">
+        </div>
+        <p class="tagline">Gritando Nitro en cada curva</p>
+    </header>
+
+    <main class="garage-grid">
+
+        <article class="car-card">
+            <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=800" alt="Dodge Charger">
+            </div>
+            <div class="car-info">
+                <h2>Dodge Charger R/T</h2>
+                <span class="pilot-name">PILOTO: DOM TORETTO</span>
+                <p class="description">El alma de la familia. Un muscle car puro con 900 caballos de fuerza capaz de intimidar a cualquiera en la línea de salida.</p>
+                <div class="specs-row">
+                    <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-value">V8 HEMI</span></div>
+                    <div class="spec-item"><span class="spec-label">Nitro</span><span class="spec-value">SÍ</span></div>
+                    <div class="spec-item"><span class="spec-label">Estilo</span><span class="spec-value">Muscle</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="car-card">
+            <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1616788494672-ec7ca75546ad?q=80&w=800" alt="Nissan Skyline">
+            </div>
+            <div class="car-info">
+                <h2>Nissan Skyline R34</h2>
+                <span class="pilot-name">PILOTO: BRIAN O'CONNER</span>
+                <p class="description">La obra maestra japonesa. Con tracción en las cuatro ruedas y tecnología de punta, es el rey de las calles de Miami.</p>
+                <div class="specs-row">
+                    <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-value">RB26DETT</span></div>
+                    <div class="spec-item"><span class="spec-label">Tracción</span><span class="spec-value">AWD</span></div>
+                    <div class="spec-item"><span class="spec-label">Estilo</span><span class="spec-value">Tuner</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="car-card">
+            <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1601051939103-60591b65029a?q=80&w=800" alt="Toyota Supra">
+            </div>
+            <div class="car-info">
+                <h2>Toyota Supra MKIV</h2>
+                <span class="pilot-name">PILOTO: BRIAN / DOM</span>
+                <p class="description">El auto de 10 segundos que lo empezó todo. Restaurado desde la chatarra para vencer a un Ferrari en la carretera.</p>
+                <div class="specs-row">
+                    <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-value">2JZ-GTE</span></div>
+                    <div class="spec-item"><span class="spec-label">Nitro</span><span class="spec-value">Doble Etapa</span></div>
+                    <div class="spec-item"><span class="spec-label">Estilo</span><span class="spec-value">Icon</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="car-card">
+            <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800" alt="Mazda RX7">
+            </div>
+            <div class="car-info">
+                <h2>Mazda RX-7 VeilSide</h2>
+                <span class="pilot-name">PILOTO: HAN</span>
+                <p class="description">Directo desde Tokyo Drift. Con su kit de carrocería ensanchado y motor rotativo, es el coche más exótico del garaje.</p>
+                <div class="specs-row">
+                    <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-value">Rotativo</span></div>
+                    <div class="spec-item"><span class="spec-label">Drift</span><span class="spec-value">Nivel Pro</span></div>
+                    <div class="spec-item"><span class="spec-label">Estilo</span><span class="spec-value">Tokyo</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="car-card">
+            <div class="car-image">
+                <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?q=80&w=800" alt="Mitsubishi Eclipse">
+            </div>
+            <div class="car-info">
+                <h2>Mitsubishi Eclipse</h2>
+                <span class="pilot-name">PILOTO: BRIAN O'CONNER</span>
+                <p class="description">El primer auto que vimos en acción. Luces de neón verdes, un gran alerón y suficiente nitro para explotar el colector.</p>
+                <div class="specs-row">
+                    <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-value">2.0L Turbo</span></div>
+                    <div class="spec-item"><span class="spec-label">Neon</span><span class="spec-value">Verde</span></div>
+                    <div class="spec-item"><span class="spec-label">Estilo</span><span class="spec-value">90s Tuner</span></div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>FF GARAGE &copy; 2026 | <b>UNA ÚLTIMA CARRERA</b> | Desarrollado con dedicación absoluta.</p>
+    </footer>
+
+</body>
+</html>
